@@ -1,7 +1,7 @@
 {
   "name": "@oresoftware/read.json",
   "version": "0.0.109",
-  "description": "Semver-oriented TypeScript library skeleton.",
+  "description": "Read JSON values from files or stdin with explicit key-path semantics.",
   "main": "dist/index.js",
   "bin": {
     "read.json": "cli/index.js",
@@ -10,7 +10,9 @@
   "types": "dist/index.d.ts",
   "typings": "dist/index.d.ts",
   "scripts": {
-    "test": "suman test",
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test test/*.test.js",
+    "test:e2e": "npm test",
     "postinstall": "assets/postinstall.sh"
   },
   "repository": {
@@ -18,10 +20,11 @@
     "url": "git+https://github.com/ORESoftware/read.json.git"
   },
   "keywords": [
-    "typescript",
-    "library",
-    "skeleton",
-    "scaffold"
+    "json",
+    "stdin",
+    "cli",
+    "key-path",
+    "typescript"
   ],
   "author": "TODO Yo.Mama",
   "license": "SEE LICENSE IN license.md",
@@ -35,9 +38,13 @@
   },
   "devDependencies": {
     "@types/core-js": "^0.9.46",
-    "@types/node": "^9.6.2"
+    "@types/node": "^18.19.0",
+    "typescript": "4.9.5"
+  },
+  "engines": {
+    "node": ">=18"
   },
   "r2g": {
-    "test": "echo 'r2g test is a noop for the moment.'"
+    "test": "npm test"
   }
 }
